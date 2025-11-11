@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:latest
+    container_name: open-webui
+    ports:
+      - "3000:8080"
+    volumes:
+      - /Users/kenhoang/.llm-server/data:/app/backend/data
+    environment:
+      - OPENAI_API_BASE_URL=http://host.docker.internal:8080/v1
+      - OPENAI_API_KEY=sk-no-key-required
+      - WEBUI_AUTH=false
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
